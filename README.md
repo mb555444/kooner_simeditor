@@ -10,10 +10,9 @@ The device is a dumb USB bridge: on Windows it binds Microsoft's generic
 reader firmware or the SimEditor application.
 
 This repository replaces the Windows driver stack with a small pyusb driver. On
-modern Windows (10/11), the legacy `knrusb.inf` / `usbscan.sys` driver stack
-frequently fails in Device Manager with **Code 43** (`Windows has stopped this
-device because it has reported problems`), making the reader unusable there;
-running it on Linux with `libusb`/`pyusb` avoids that stack completely.
+modern Windows (10/11), `USBHUB3.SYS` rejects the device's non-compliant
+Low-Speed Bulk IN (`0x81`) descriptor as `USB\VID_0000&PID_0006` (Error 43)
+before `knrusb.inf` / `usbscan.sys` can bind; Linux `libusb`/`pyusb` accepts it.
 
 ## Contents
 
