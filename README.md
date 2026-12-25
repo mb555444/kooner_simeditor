@@ -9,7 +9,11 @@ The device is a dumb USB bridge: on Windows it binds Microsoft's generic
 `usbscan.sys` still-image driver, and all SIM logic is done either by the
 reader firmware or the SimEditor application.
 
-This repository replaces the Windows driver stack with a small pyusb driver.
+This repository replaces the Windows driver stack with a small pyusb driver. On
+modern Windows (10/11), the legacy `knrusb.inf` / `usbscan.sys` driver stack
+frequently fails in Device Manager with **Code 43** (`Windows has stopped this
+device because it has reported problems`), making the reader unusable there;
+running it on Linux with `libusb`/`pyusb` avoids that stack completely.
 
 ## Contents
 
